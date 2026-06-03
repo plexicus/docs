@@ -6,7 +6,7 @@ import { locales } from './config.json'
 
 const config: Config = {
   title: 'Plexicus Documentation',
-  tagline: 'Dinosaurs are cool',
+  tagline: 'ASPM built for the era of AI-assisted development.',
   favicon: 'img/favicon.ico',
   markdown: {
     mermaid: true,
