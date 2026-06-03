@@ -1,0 +1,113 @@
+---
+title: Scanners
+description: The security scanners that power Plexicus findings
+---
+
+# Scanners \{#scanners-1}
+
+Plexicus orchestrates a suite of best-in-class open-source and commercial scanners under a single dashboard. Findings from every scanner are normalized into the same Findings format, deduplicated, and ranked together.
+
+This page documents which scanners run, which languages they cover, and how to configure them.
+
+---
+
+## Scanner Categories \{#scanners-2}
+
+| Category                  | What It Finds                                                |
+| ------------------------- | ------------------------------------------------------------ |
+| **SAST**                  | Code-level vulnerabilities                                   |
+| **SCA**                   | Vulnerable or out-of-license dependencies                    |
+| **Secrets**               | Leaked API keys, tokens, passwords                           |
+| **IaC**                   | Misconfigurations in Terraform, Kubernetes, CloudFormation   |
+| **Container**             | Vulnerabilities and misconfigurations in container images    |
+| **Pentest (DAST)**        | Runtime vulnerabilities — see Pentest Agent docs             |
+
+---
+
+## SAST Scanners \{#scanners-3}
+
+### OpenGrep
+
+OpenGrep is the primary SAST engine in Plexicus. It runs language-aware semantic analysis with custom rule packs maintained by the Plexicus security team.
+
+- Auto-detects language from file extensions and project metadata
+- Rule packs updated continuously
+- Supports custom rules — see **Settings → Scanners → Custom Rules**
+
+### Semgrep
+
+Semgrep runs alongside OpenGrep for complementary coverage and to support community-authored rule packs.
+
+### Languages Supported
+
+| Language    | OpenGrep | Semgrep |
+| ----------- | -------- | ------- |
+| Python      | ✓        | ✓       |
+| JavaScript  | ✓        | ✓       |
+| TypeScript  | ✓        | ✓       |
+| Java        | ✓        | ✓       |
+| Go          | ✓        | ✓       |
+| Ruby        | ✓        | ✓       |
+| PHP         | ✓        | ✓       |
+| C / C++     | ✓        | ✓       |
+| C#          | ✓        | ✓       |
+| Rust        | ✓        | ✓       |
+| Kotlin      | ✓        | ✓       |
+| Swift       | ✓        | ✓       |
+
+If your repository contains a language not listed above, Plexicus will scan it with the closest-match rule set; please open a support ticket if you'd like first-class coverage.
+
+---
+
+## SCA Scanners \{#scanners-4}
+
+- **OWASP Dependency Check** — CVE matching against vulnerability databases
+- **Trivy** — SBOM generation and vulnerability scanning
+- **Syft** — Software Bill of Materials extraction
+
+SCA covers the package manifests of: npm, yarn, pnpm, Maven, Gradle, pip, Poetry, Pipfile, Go modules, Cargo, Composer, NuGet, Gemfile, and more.
+
+---
+
+## Secrets Scanners \{#scanners-5}
+
+- **TruffleHog** — high-entropy + verified-credential scanning
+- **Gitleaks** — pattern-based secret detection
+
+Both run on every scan and their findings are deduplicated.
+
+---
+
+## IaC Scanners \{#scanners-6}
+
+- **TFLint** — Terraform linting and security rules
+- **KICS** — multi-platform IaC scanning (Terraform, Kubernetes, CloudFormation, Docker, Helm, Ansible)
+- **Hadolint** — Dockerfile linting
+- **Checkov** — IaC + cloud-config security checks
+
+---
+
+## Container Scanners \{#scanners-7}
+
+- **Trivy** — vulnerability scanning of container images
+- **Grype** — vulnerability database matcher
+- **Checkov** — Dockerfile + Kubernetes manifest scanning
+
+---
+
+## Configuring Scanners \{#scanners-8}
+
+Per-repository scanner settings live under **Settings → Scanners → Per-Repository**. You can:
+
+- Enable / disable individual scanners
+- Choose rule packs (OpenGrep / Semgrep)
+- Add `.plexicusignore` patterns to exclude paths
+- Override severity thresholds
+
+Default settings work for most projects; tune only when you have a clear reason.
+
+---
+
+## Deep Analysis \{#scanners-9}
+
+Beyond rule-based scanners, Plexicus performs **deep semantic code analysis** that builds a whole-program understanding of your codebase. This powers cross-file dataflow detection, business-logic flaw identification, and the more sophisticated AI Remediation suggestions. Deep Analysis runs as part of every scan and does not require separate configuration.

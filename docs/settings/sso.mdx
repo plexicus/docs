@@ -1,0 +1,100 @@
+---
+title: "SSO & SCIM"
+description: Enterprise single sign-on and automated user provisioning
+---
+
+# SSO & SCIM \{#settings_sso-1}
+
+Plexicus supports enterprise single sign-on (SSO) via SAML 2.0 and OpenID Connect, plus automated user lifecycle management via SCIM 2.0.
+
+SSO and SCIM are available on **Scale** and **Enterprise** tiers.
+
+---
+
+## Single Sign-On (SAML 2.0) \{#settings_sso-2}
+
+### Supported Identity Providers
+
+Plexicus has tested integrations with:
+
+- Okta
+- Microsoft Entra ID (Azure AD)
+- Google Workspace
+- OneLogin
+- JumpCloud
+- Any SAML 2.0-compliant IdP
+
+### Setup Overview
+
+1. In Plexicus, navigate to **Settings → Authentication → SSO**
+2. Copy the **ACS URL** and **Entity ID** displayed
+3. In your IdP, create a new SAML application using those values
+4. Map the following attributes from your IdP to Plexicus:
+
+   | Plexicus attribute | Required | Example IdP claim         |
+   | ------------------ | -------- | ------------------------- |
+   | `email`            | Yes      | `user.email`              |
+   | `firstName`        | Yes      | `user.firstName`          |
+   | `lastName`         | Yes      | `user.lastName`           |
+   | `groups`           | Optional | `user.memberOf`           |
+
+5. Download the IdP metadata XML
+6. Upload the metadata in Plexicus and click **Save**
+7. Click **Test SSO** to confirm the round-trip works before enforcing
+
+### Enforcing SSO
+
+Once SSO is verified, you can require all users in your organization to log in via SSO. Navigate to **Settings → Authentication → SSO → Enforce** and toggle on.
+
+> **Warning:** before enforcing, make sure at least one organization admin has confirmed SSO login works. If the IdP misroutes, enforcing locks everyone out. Plexicus support can override enforcement in a recovery situation.
+
+---
+
+## SCIM 2.0 \{#settings_sso-3}
+
+SCIM automates user provisioning and deprovisioning. When a user joins your IdP's Plexicus app, they appear in Plexicus. When they leave the IdP group, their Plexicus access is revoked.
+
+### Setup
+
+1. In Plexicus, navigate to **Settings → Authentication → SCIM**
+2. Click **Generate SCIM Token** — copy the token (shown once)
+3. In your IdP's Plexicus application, enable provisioning and paste:
+   - **SCIM 2.0 base URL:** shown in the Plexicus SCIM panel
+   - **Bearer token:** the token from step 2
+4. Map IdP attributes to Plexicus user fields
+5. Map IdP groups to Plexicus roles:
+
+   | IdP group example          | Plexicus role |
+   | -------------------------- | ------------- |
+   | `plexicus-admins`          | Admin         |
+   | `plexicus-cyberoperators`  | Cyberoper     |
+   | `plexicus-developers`      | Developer     |
+
+6. Click **Save** in your IdP and verify the first sync succeeds
+
+### What SCIM Manages
+
+- User creation
+- User updates (name, email, role)
+- User deactivation (revokes Plexicus access immediately)
+- Group / role assignment
+
+### What SCIM Does Not Manage
+
+- Repository connector secrets (these stay in Plexicus)
+- API tokens issued by users (managed in **Settings → API Tokens**)
+- Pentest verified domains (managed under **Pentest Agent**)
+
+---
+
+## Just-in-Time Provisioning \{#settings_sso-4}
+
+If you can't enable SCIM, Plexicus also supports JIT provisioning via SAML: when a user signs in via SSO for the first time, a Plexicus account is created on the fly using their SAML attributes. JIT is simpler but doesn't deprovision users automatically when they leave the IdP.
+
+---
+
+## Troubleshooting \{#settings_sso-5}
+
+- **"User not authorized" after SSO login**: check that the user is assigned to the Plexicus app in your IdP and that the `email` attribute matches what's expected.
+- **SCIM 401 errors**: regenerate the SCIM token — older tokens may have been rotated by Plexicus during a security event.
+- **Group mappings don't apply**: confirm the IdP is sending the `groups` claim in the SAML response and that group names match exactly (case-sensitive).

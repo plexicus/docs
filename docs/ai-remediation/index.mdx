@@ -1,0 +1,77 @@
+---
+title: AI Remediation
+description: AI-powered fix suggestions and one-click pull requests
+---
+
+# AI Remediation \{#ai-remediation-1}
+
+AI Remediation moves you from *finding* a vulnerability to *fixing* it. For every supported finding, Plexicus generates a context-aware code fix and surfaces it as a ready-to-review pull request in your SCM.
+
+---
+
+## Two Ways to Use AI Remediation \{#ai-remediation-2}
+
+### Sandbox Mode (no SCM required)
+
+Try AI remediation without connecting any repository. Sandbox mode runs the same engine against curated example vulnerabilities so you can evaluate the experience before going live.
+
+- Available on the Free tier.
+- No source code is uploaded.
+- Useful for security teams evaluating Plexicus during a procurement cycle.
+
+To start:
+
+1. Navigate to **AI Remediation → Sandbox**
+2. Select a sample finding
+3. Review the proposed fix, including the diff and rationale
+4. Apply or reject — your choice is saved as feedback that improves future suggestions
+
+### Live Mode (connected SCM)
+
+Once you've connected GitHub, GitLab, Bitbucket, or Azure DevOps, AI remediation can open real pull requests against your repositories.
+
+---
+
+## How AI Remediation Works \{#ai-remediation-3}
+
+1. A scan produces a finding (SAST, SCA, secrets, IaC, or pentest).
+2. The AI remediator analyzes the finding in context: the surrounding code, the dependency graph, and any relevant documentation.
+3. A fix is proposed — diff, explanation, and suggested commit message.
+4. You review in the dashboard.
+5. On approval, Plexicus opens a pull request in the SCM with the fix applied to a new branch.
+6. Your existing PR review and CI process gates the merge — the AI never bypasses your guardrails.
+
+---
+
+## Configuration \{#ai-remediation-4}
+
+### Choosing Which Findings Get AI Remediation
+
+Not every finding benefits from auto-remediation. Configure rules under **Settings → AI Remediation**:
+
+| Setting                    | Default | Description                                                      |
+| -------------------------- | ------- | ---------------------------------------------------------------- |
+| Auto-suggest for SAST      | On      | Generate fix suggestions for static analysis findings            |
+| Auto-suggest for SCA       | On      | Suggest dependency upgrades or replacements                      |
+| Auto-suggest for secrets   | Off     | Off by default — secrets remediation usually needs manual review |
+| Auto-suggest for IaC       | On      | Generate Terraform/Kubernetes fixes                              |
+| Maximum PRs per repo / day | 5       | Throttle to avoid noise                                          |
+
+### PR Branch Naming
+
+By default, AI remediation branches use the pattern `plexicus/fix/<finding-id>`. You can customize this under **Settings → AI Remediation → Branch Pattern**.
+
+---
+
+## Limitations \{#ai-remediation-5}
+
+- AI remediation is a *suggestion engine* — it does not auto-merge. Your existing PR review and CI process always run.
+- Highly customized or proprietary frameworks may produce less accurate suggestions; feedback (👍 / 👎) trains the system for your codebase over time.
+- Multi-file refactors are scoped to a single PR — large architectural changes are out of scope.
+
+---
+
+## Privacy \{#ai-remediation-6}
+
+- Source code is processed by Plexicus and is not used to train foundation models.
+- For EU customers, AI remediation can be configured to use EU-resident inference endpoints — see your account manager for **EU data residency** options.

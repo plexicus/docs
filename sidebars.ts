@@ -81,6 +81,7 @@ const documentations: SidebarConfig = [
             ],
           },
           'integrations/bitbucket',
+          'integrations/azure-devops',
           'integrations/gitea',
         ],
       },
@@ -98,6 +99,15 @@ const documentations: SidebarConfig = [
   },
   {
     type: 'category',
+    label: 'Security Capabilities',
+    items: [
+      'scanners/index',
+      'pentest-agent/index',
+      'ai-remediation/index',
+    ],
+  },
+  {
+    type: 'category',
     label: 'Plexicus Flow',
     items: [
       'applications/index',
@@ -106,10 +116,18 @@ const documentations: SidebarConfig = [
   },
   {
     type: 'category',
+    label: 'Compliance',
+    items: [
+      'compliance/index',
+    ],
+  },
+  {
+    type: 'category',
     label: 'Settings',
     items: [
       'settings/change-password',
       'settings/two-factor-authentication',
+      'settings/sso',
     ],
   },
   {
