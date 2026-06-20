@@ -2,14 +2,14 @@
 title: Key Features
 ---
 
-Below is an overview of the core capabilities of **Plexicus CNAPP** that help you build, deploy, and operate applications with confidence.
+Below is an overview of the core capabilities of **Plexicus ASPM** — built for the era of AI-assisted development — to help you build, deploy, and operate applications with confidence.
 
 #### 1. **Application Security Posture Management (ASPM)** \{#getting-started_key-features-1}
 
 Secure your applications from the earliest stages of development. Plexicus's ASPM capabilities integrate directly into your CI/CD pipeline to identify and remediate vulnerabilities in your code and open-source dependencies.
 
 - **Static Application Security Testing (SAST)** <br />
-    Detect vulnerabilities in your source code with tools like Checkmarx, Semgrep, and Fortify, ensuring compliance with standards like the OWASP Top 10.
+    Detect vulnerabilities in your source code with leading scanners including OpenGrep and Semgrep, ensuring coverage against the OWASP Top 10.
 - **Software Composition Analysis (SCA)** <br />
     Identify vulnerabilities and manage license compliance in your third-party libraries using tools such as OWASP Dependency Check and integrating with SBOM tools like Trivy and Syft.
 - **Secrets Scanning** <br />
@@ -17,11 +17,36 @@ Secure your applications from the earliest stages of development. Plexicus's ASP
 - **Infrastructure as Code (IaC) Security** <br />
     Scan Terraform, Kubernetes, and other IaC scripts for misconfigurations using TFLint, KICS, and Hadolint.
 
-#### 2. **Cloud Security Posture Management (CSPM)** \{#getting-started_key-features-2}
+#### 2. **AI Remediation** \{#getting-started_key-features-2}
+
+Move from finding vulnerabilities to fixing them. Plexicus generates context-aware fix suggestions powered by AI, then surfaces them as ready-to-merge pull requests in your SCM. Try AI remediation in **sandbox mode** without connecting a repository to evaluate the experience before going live.
+
+- One-click apply: fixes land as PRs in GitHub, GitLab, Bitbucket, or Azure DevOps.
+- Diff preview and editable suggestions before opening the PR.
+- Sandbox mode for evaluation without granting repo access.
+
+#### 3. **Pentest Agent** \{#getting-started_key-features-3}
+
+Plexicus's autonomous pentest agent performs dynamic application security testing (DAST) against your running applications. Provide a verified domain, scope the scan, and receive actionable findings that complement static analysis.
+
+- Verified-domain authorization keeps your scope explicit.
+- Findings unified with SAST/SCA results in a single dashboard.
+
+#### 4. **AI Code Security** \{#getting-started_key-features-4}
+
+Security guardrails for the AI-assisted coding tools your developers already use — Cursor, Claude Code, Copilot, Windsurf, Devin, Replit, Zed, VS Code, and (coming) JetBrains.
+
+- **IDE Guardrail** — Catch insecure patterns the moment they're suggested.
+- **MCP Security Scanner** — Scan MCP server configurations for unsafe tool exposure.
+- **Hallucination / Slopsquatting Detector** — Flag fabricated package names before they're installed.
+- **Authz & Business-Logic Analyzer** — Detect missing access checks and logic flaws.
+- **AI Provenance & AIBOM** — Track which suggestions came from which model.
+
+#### 5. **Cloud Security Posture Management (CSPM)** \{#getting-started_key-features-5}
 
 Gain full visibility into your cloud environments and ensure they remain secure and compliant. Plexicus integrates with CSPM tools like CloudSploit to continuously monitor your AWS, Azure, and GCP infrastructure, identify misconfigurations, and mitigate cloud-specific risks before they can be exploited.
 
-#### 3. **Container Security** \{#getting-started_key-features-3}
+#### 6. **Container Security** \{#getting-started_key-features-6}
 
 Protect your containerized applications and Kubernetes environments. Plexicus offers robust scanning and configuration analysis to secure every layer of your container stack.
 
@@ -30,7 +55,7 @@ Protect your containerized applications and Kubernetes environments. Plexicus of
 - **Secure Configuration** <br />
     Ensure your Docker and Kubernetes environments are configured securely to prevent common attack vectors.
 
-#### 4. **Cloud Workload Protection Platform (CWPP)** \{#getting-started_key-features-4}
+#### 7. **Cloud Workload Protection Platform (CWPP)** \{#getting-started_key-features-7}
 
 Safeguard your cloud workloads against modern threats. Plexicus's CWPP capabilities provide real-time threat detection and protection for your virtual machines, containers, and serverless functions running in the cloud.
 
@@ -39,6 +64,10 @@ Safeguard your cloud workloads against modern threats. Plexicus's CWPP capabilit
 - **Workload Monitoring** <br />
     Gain deep visibility into running workloads to detect and respond to suspicious activity in real-time.
 
-#### 5. **Cloud Infrastructure Entitlement Management (CIEM)** \{#getting-started_key-features-5}
+#### 8. **Cloud Infrastructure Entitlement Management (CIEM)** \{#getting-started_key-features-8}
 
 Manage and enforce least-privilege access across your cloud infrastructure. Plexicus's CIEM capabilities help you understand who has access to what, identify excessive permissions, and right-size entitlements to reduce the risk of credential misuse and insider threats.
+
+#### 9. **Compliance** \{#getting-started_key-features-9}
+
+Continuous evidence collection for the frameworks that matter. Plexicus generates audit-ready artifacts for **SOC 2 Type II**, **NIS2**, **DORA Article 28**, the **EU Cyber Resilience Act (CRA)**, **EU AI Act**, **PCI DSS**, and **NIST 800-53** — with **EU data residency** available for organizations subject to data sovereignty requirements.

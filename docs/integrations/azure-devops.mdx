@@ -1,0 +1,62 @@
+---
+title: "Azure DevOps"
+description: "How to connect Azure DevOps repositories into Plexicus"
+---
+
+# Connecting Azure DevOps to Your Application \{#integrations_azure-devops-1}
+
+Plexicus connects to Azure DevOps repositories so you can scan, triage, and remediate findings alongside your GitHub, GitLab, and Bitbucket projects.
+
+Follow these steps to connect your Azure DevOps organization:
+
+## 1. Access the Connector Page \{#integrations_azure-devops-2}
+
+- Log in to your Plexicus account
+- Navigate to **Settings → Integrations**
+- Find the **SCM** panel
+- Click **Azure DevOps**
+
+## 2. Generate a Personal Access Token in Azure DevOps \{#integrations_azure-devops-3}
+
+In Azure DevOps:
+
+1. Open **User Settings → Personal access tokens**
+2. Click **New Token**
+3. Set the following scopes:
+   - **Code**: Read
+   - **Pull Request**: Read & write (required if you want AI remediation to open PRs on your behalf)
+   - **Project and Team**: Read
+4. Set an expiration that matches your organization's token policy
+5. Copy the token — you won't see it again
+
+## 3. Add the Token to Plexicus \{#integrations_azure-devops-4}
+
+- Paste the PAT into the **Azure DevOps Token** field
+- Enter your **Organization URL** (e.g. `https://dev.azure.com/your-org`)
+- Click **Connect**
+
+## 4. Select Repositories \{#integrations_azure-devops-5}
+
+- Plexicus will list every project and repository the token has access to
+- Select the repositories you want to scan
+- Click **Save**
+
+## 5. Verify the Connection \{#integrations_azure-devops-6}
+
+- The connector status should show **Connected**
+- You can now create an Application using Azure DevOps as your Source Control Management (SCM) system
+- Findings, AI remediations, and pull requests will flow back into the configured Azure DevOps repos
+
+## Required Permissions Summary \{#integrations_azure-devops-7}
+
+| Capability                          | Required PAT scope             |
+| ----------------------------------- | ------------------------------ |
+| Repository scanning                 | Code: Read                     |
+| AI remediation pull requests        | Pull Request: Read & write     |
+| Project / repo discovery            | Project and Team: Read         |
+
+## Troubleshooting \{#integrations_azure-devops-8}
+
+- **403 Forbidden**: the PAT is missing one of the scopes above, or it was issued for a personal account that isn't a member of the organization.
+- **Repositories don't appear**: check that the user who issued the PAT has access to the project. Plexicus can only see what the token can see.
+- **PR creation fails**: ensure the **Pull Request: Read & write** scope is granted and the target repository allows PRs from the integration user.

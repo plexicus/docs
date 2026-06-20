@@ -1,0 +1,72 @@
+---
+title: Compliance
+description: Audit-ready evidence collection for SOC 2, NIS2, DORA, CRA, EU AI Act, and more
+---
+
+# Compliance \{#compliance-1}
+
+Plexicus continuously collects evidence and produces audit-ready artifacts for the frameworks your organization is held accountable to. Compliance evidence is a byproduct of normal platform use — scans, findings, remediations, and access events all feed the evidence pack.
+
+---
+
+## Supported Frameworks \{#compliance-2}
+
+| Framework             | Status         | What's Included                                                                          |
+| --------------------- | -------------- | ---------------------------------------------------------------------------------------- |
+| **SOC 2 Type II**     | Available      | Control evidence for security, availability, confidentiality, processing integrity       |
+| **NIS2**              | Available      | Incident reporting evidence, supply-chain security artifacts, vulnerability tracking     |
+| **DORA Article 28**   | Available      | ICT third-party risk evidence, register of information, exit-plan artifacts              |
+| **EU CRA**            | Available      | Conformity assessment artifacts, security-by-design evidence, vulnerability disclosure   |
+| **EU AI Act**         | Available      | High-risk AI system documentation, transparency artifacts, AIBOM tracking                |
+| **PCI DSS**           | Available      | Cardholder-data environment scan evidence, vulnerability scanning, secure SDLC artifacts |
+| **NIST 800-53**       | Available      | Control mappings for AC, AU, CM, RA, SI families                                         |
+| **CPSTIC**            | Pathway        | Certification preparation guidance — contact your account manager                        |
+
+---
+
+## EU Data Residency \{#compliance-3}
+
+For organizations subject to EU data sovereignty requirements (GDPR, NIS2, DORA), Plexicus operates **EU-resident** infrastructure with EU-only data processing. Customer source code, findings, and AI inference can all be kept within EU borders.
+
+To enable EU residency:
+
+1. Contact your account manager (this is provisioned at the organization level)
+2. Confirm your tier — EU residency is included on **Scale** and **Enterprise**
+3. Migration of an existing organization to the EU region requires a scheduled cutover
+
+---
+
+## Generating an Evidence Pack \{#compliance-4}
+
+1. Navigate to **Compliance → Evidence Packs**
+2. Click **New Evidence Pack**
+3. Select the framework (e.g. SOC 2 Type II)
+4. Select the audit period (e.g. previous quarter)
+5. Click **Generate**
+
+The pack is produced asynchronously and includes:
+
+- Control narratives mapped to your Plexicus activity
+- Scan coverage reports showing which assets were scanned and how often
+- Finding lifecycle records (detected → triaged → remediated)
+- Access logs and role changes
+- Pentest activity (if the pentest agent is in use)
+
+Evidence packs are downloadable as PDF or zipped JSON for auditor ingestion.
+
+---
+
+## Continuous Monitoring \{#compliance-5}
+
+Beyond point-in-time packs, Plexicus runs continuous monitoring against each enabled framework's controls. The **Compliance Dashboard** shows:
+
+- Per-control pass / fail / not-applicable status
+- Trend over time
+- Drift detection — alerts you when a control that was passing starts to fail
+
+---
+
+## Limitations \{#compliance-6}
+
+- Plexicus produces **technical evidence**. Organizational and procedural evidence (policies, training records, board minutes) must come from your existing GRC system; Plexicus integrates with leading GRC platforms via API for combined reporting.
+- An evidence pack is not, by itself, a certification. It supports an audit conducted by a qualified auditor.
